@@ -413,5 +413,7 @@ input[type=range]{width:100%;accent-color:var(--gold-d);height:28px}
 .tour-info{list-style:none;margin:28px auto 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;color:#C9D2DE;font-size:14.5px;font-weight:600}
 .tour-info li{display:flex;align-items:center;gap:8px}
 .tour-info svg{width:20px;height:20px;color:var(--gold)}
-@media (max-width:560px){.player{border-radius:14px}.player-capa .txt small{display:none}.btn-tour{font-size:14px}}
+.player-capa .txt .dica-cel{display:none}
+@media (pointer:coarse) and (max-width:900px){.player-capa .txt small{display:none}.player-capa .txt .dica-cel{display:block}}
+@media (max-width:560px){.tour .player{margin-inline:-20px;border-radius:0;box-shadow:none;border-block:1px solid rgba(230,188,38,.28)}.btn-tour{font-size:14px}}
 @media (prefers-reduced-motion:reduce){.player-capa .bola,.btn-tour{transition:none}}

@@ -199,10 +199,28 @@
     let pronto = false;
     video.controls = false; /* a capa substitui os controles até o play */
     const carregar = () => { if (!pronto) { video.src = leve ? video.dataset.sd : video.dataset.hd; pronto = true; } };
+    /* No celular o vídeo deitado fica pequeno: ao dar play, abre em tela cheia e gira para a horizontal */
+    const celular = matchMedia('(pointer: coarse) and (max-width: 900px)').matches;
+    const telaCheia = () => {
+      try {
+        if (video.requestFullscreen) {
+          const r = video.requestFullscreen({ navigationUI: 'hide' });
+          const girar = () => { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); };
+          if (r && r.then) r.then(girar).catch(() => {}); else girar();
+        } else if (video.webkitEnterFullscreen) {
+          /* iPhone: player nativo, que gira junto com o aparelho */
+          try { video.webkitEnterFullscreen(); }
+          catch (e) { video.addEventListener('loadedmetadata', () => { try { video.webkitEnterFullscreen(); } catch (e2) {} }, { once: true }); }
+        }
+      } catch (e) {}
+    };
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) { try { screen.orientation.unlock(); } catch (e) {} }
+    });
     const tocar = () => {
       carregar(); capa.hidden = true; video.controls = true;
       const pr = video.play(); if (pr && pr.catch) pr.catch(() => {});
-      video.focus({ preventScroll: true });
+      if (celular) telaCheia(); else video.focus({ preventScroll: true });
     };
     video.addEventListener('play', () => { carregar(); capa.hidden = true; video.controls = true; });
     $$('[data-tocar]').forEach(b => b.addEventListener('click', e => {
