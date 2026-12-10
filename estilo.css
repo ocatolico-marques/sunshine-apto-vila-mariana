@@ -223,9 +223,9 @@ input[type=range]{width:100%;accent-color:var(--gold-d);height:28px}
 
 /* Sobre */
 .sobre{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
-.sobre .marca{background:linear-gradient(150deg,var(--navy-2),var(--navy-3));border-radius:28px;padding:56px;display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:5/4}
-.sobre .marca img{width:min(320px,80%);position:relative;z-index:1}
-.sobre .marca::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 50% 45%,rgba(230,188,38,.28),transparent 55%)}
+.sobre .marca{background:linear-gradient(150deg,var(--navy-2),var(--navy-3));border-radius:28px;padding:48px;box-shadow:inset 0 0 0 1px rgba(230,188,38,.22);display:grid;place-items:center;position:relative;overflow:hidden;aspect-ratio:5/4}
+.sobre .marca img{width:min(340px,72%);height:auto;max-height:100%;object-fit:contain;position:relative;z-index:1;filter:drop-shadow(0 10px 28px rgba(0,0,0,.35))}
+.sobre .marca::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 50% 50%,rgba(230,188,38,.22),transparent 50%)}
 .valores{display:grid;gap:14px;margin:26px 0 0;padding:0;list-style:none}
 .valores li{display:flex;gap:14px;align-items:flex-start}
 .valores svg{width:26px;height:26px;color:var(--gold-d);flex:none}
@@ -325,7 +325,7 @@ input[type=range]{width:100%;accent-color:var(--gold-d);height:28px}
   .faixa li:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08)}
   .rodape .cols{grid-template-columns:1fr 1fr}
   .rodape .cols > :first-child{grid-column:1/-1}
-  .sobre .marca{aspect-ratio:16/9;padding:36px}
+  .sobre .marca{aspect-ratio:4/3;padding:28px}.sobre .marca img{width:min(300px,70%)}
 }
 @media (max-width:720px){
   .hero-fotos{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
